@@ -1,0 +1,66 @@
+%% VibeFinder Agent - System Architecture
+%% Render at https://mermaid.live or any Mermaid-aware viewer.
+%% Data flow: free-text query -> RAG plan -> act -> self-check -> (revise) -> ranked output.
+
+flowchart TD
+    U[/"User free-text query<br/>e.g. 'chill music for late night coding'"/]
+
+    subgraph GR["Guardrails (input)"]
+        V["validate_input()<br/>empty / too long / non-text -> reject"]
+    end
+
+    subgraph KB["Knowledge Base (RAG corpus)"]
+        K1[["knowledge/use_cases.md<br/>context -> audio-feature targets"]]
+        K2[["knowledge/genres.md<br/>genre aliases"]]
+    end
+
+    subgraph PLAN["1 - PLAN (nlu.plan)"]
+        R["retriever.retrieve()<br/>token + trigger match -> top-k records"]
+        P["build Intent:<br/>prefs (genre/mood/energy/acoustic)<br/>+ per-feature weights<br/>+ conflict detection"]
+    end
+
+    subgraph ACT["2 - ACT (recommender)"]
+        S["score_song_weighted() over all songs<br/>with RAG-derived weights"]
+        RANK["rank -> top-k with reasons + breakdown"]
+    end
+
+    subgraph CHK["3 - CHECK (guardrails)"]
+        C["compute_confidence()<br/>coverage + margin"]
+        VR["verify_results()<br/>top pick vs planned intent"]
+    end
+
+    DEC{"self-check failed<br/>OR low confidence<br/>OR genre not honored?"}
+
+    subgraph REV["4 - REVISE (single retry)"]
+        RX["drop genre constraint,<br/>boost energy/mood, re-ACT + re-CHECK<br/>keep only if it improves"]
+    end
+
+    OUT[/"Ranked recommendations<br/>+ status + confidence<br/>+ evidence + warnings + self-check"/]
+    LOG[("logs/agent.log<br/>JSONL trace of every stage")]
+    HUM["Human / test harness<br/>evaluation/test_harness.py<br/>pytest"]
+
+    CSV[["data/songs.csv<br/>20-song catalog"]]
+
+    U --> V
+    V -- rejected --> OUT
+    V -- ok --> R
+    K1 --> R
+    K2 --> R
+    R --> P
+    P --> S
+    CSV --> S
+    S --> RANK
+    RANK --> C
+    C --> VR
+    VR --> DEC
+    DEC -- no --> OUT
+    DEC -- yes --> RX
+    RX --> OUT
+
+    P -. logs .-> LOG
+    RANK -. logs .-> LOG
+    VR -. logs .-> LOG
+    RX -. logs .-> LOG
+
+    OUT --> HUM
+    HUM -. "reads outputs, no video needed" .-> OUT
