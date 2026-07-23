@@ -1,0 +1,155 @@
+Loaded 20 songs from data/songs.csv
+========================================================================
+VibeFinder Agent - natural-language music recommender (RAG + agentic loop)
+Catalog: 20 songs | Knowledge records: 21
+========================================================================
+
+No query given; running built-in demo. Try: python -m src.main "chill music for studying"
+
+------------------------------------------------------------------------
+QUERY: "chill music for late night coding"
+STATUS: OK   CONFIDENCE: 0.75
+NOTE: Recommendations generated.
+
+WHY (retrieved evidence -> plan):
+  * Retrieved context 'deep_focus' (score 9.0, matched: coding, late, late night coding, night) from use_cases.md
+  * Explicit mood word in query -> mood 'chill'
+  -> profile: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.35, 'likes_acoustic': True}
+
+TOP RECOMMENDATIONS:
+  1. Library Rain               by Paper Lanterns     [lofi/chill]  score 11.00
+       because: Genre match: lofi (+3.0) | Mood match: chill (+3.0) | Energy 0.35 vs target 0.35 (+3.5) | Acoustic sound (+1.5)
+  2. Midnight Coding            by LoRoom             [lofi/chill]  score 10.51
+       because: Genre match: lofi (+3.0) | Mood match: chill (+3.0) | Energy 0.42 vs target 0.35 (+3.0) | Acoustic sound (+1.5)
+  3. Focus Flow                 by LoRoom             [lofi/focused]  score 7.65
+       because: Genre match: lofi (+3.0) | Energy 0.40 vs target 0.35 (+3.1) | Acoustic sound (+1.5)
+  4. Spacewalk Thoughts         by Orbit Bloom        [ambient/chill]  score 7.51
+       because: Mood match: chill (+3.0) | Energy 0.28 vs target 0.35 (+3.0) | Acoustic sound (+1.5)
+  5. Coffee Shop Stories        by Slow Stereo        [jazz/relaxed]  score 4.86
+       because: Energy 0.37 vs target 0.35 (+3.4) | Acoustic sound (+1.5)
+
+SELF-CHECK (top result vs intent):
+  [PASS] genre: wanted lofi, got lofi
+  [PASS] mood: wanted chill, got chill
+  [PASS] energy: target 0.35, got 0.35 (gap 0.00)
+  [PASS] acoustic: likes_acoustic=True, acousticness=0.86
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+QUERY: "high energy songs for the gym"
+STATUS: OK   CONFIDENCE: 0.84
+NOTE: Recommendations generated.
+
+WHY (retrieved evidence -> plan):
+  * Retrieved context 'workout' (score 9.0, matched: energy, gym, high, high energy) from use_cases.md
+  * Explicit energy cue in query -> target energy 0.85
+  -> profile: {'genre': 'pop', 'mood': 'intense', 'energy': 0.85, 'likes_acoustic': False}
+
+TOP RECOMMENDATIONS:
+  1. Gym Hero                   by Max Pulse          [pop/intense]  score 10.44
+       because: Genre match: pop (+3.0) | Mood match: intense (+2.0) | Energy 0.93 vs target 0.85 (+2.9) | Produced sound (+1.5) | High danceability (+1.0)
+  2. Sunrise City               by Neon Echo          [pop/happy]  score 8.79
+       because: Genre match: pop (+3.0) | Energy 0.82 vs target 0.85 (+3.3) | Produced sound (+1.5) | High danceability (+1.0)
+  3. Storm Runner               by Voltline           [rock/intense]  score 6.58
+       because: Mood match: intense (+2.0) | Energy 0.91 vs target 0.85 (+3.1) | Produced sound (+1.5)
+  4. Thunderstorm               by Heavy Metal Inc    [metal/intense]  score 6.30
+       because: Mood match: intense (+2.0) | Energy 0.95 vs target 0.85 (+2.8) | Produced sound (+1.5)
+  5. Urban Jungle               by Hip Hop Masters    [hip-hop/energetic]  score 5.86
+       because: Energy 0.87 vs target 0.85 (+3.4) | Produced sound (+1.5) | High danceability (+1.0)
+
+SELF-CHECK (top result vs intent):
+  [PASS] genre: wanted pop, got pop
+  [PASS] mood: wanted intense, got intense
+  [PASS] energy: target 0.85, got 0.93 (gap 0.08)
+  [PASS] acoustic: likes_acoustic=False, acousticness=0.05
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+QUERY: "something sad and acoustic for a rainy day"
+STATUS: OK   CONFIDENCE: 0.95
+NOTE: Recommendations generated.
+
+WHY (retrieved evidence -> plan):
+  * Retrieved context 'melancholy' (score 9.0, matched: day, rainy, rainy day, sad) from use_cases.md
+  * Retrieved genre 'acoustic' (score 4.0, matched: acoustic)
+  * Explicit mood word in query -> mood 'sad'
+  * Explicit acoustic cue in query -> likes_acoustic=True
+  -> profile: {'genre': 'acoustic', 'mood': 'sad', 'energy': 0.4, 'likes_acoustic': True}
+
+TOP RECOMMENDATIONS:
+  1. Rainy Days                 by Acoustic Soul      [acoustic/sad]  score 11.17
+       because: Genre match: acoustic (+3.0) | Mood match: sad (+3.0) | Energy 0.38 vs target 0.40 (+1.9) | Acoustic sound (+1.5) | Valence fit (+1.8)
+  2. Midnight Coding            by LoRoom             [lofi/chill]  score 5.62
+       because: Energy 0.42 vs target 0.40 (+1.9) | Acoustic sound (+1.5) | Valence fit (+2.2)
+  3. Focus Flow                 by LoRoom             [lofi/focused]  score 5.55
+       because: Energy 0.40 vs target 0.40 (+2.0) | Acoustic sound (+1.5) | Valence fit (+2.0)
+  4. Library Rain               by Paper Lanterns     [lofi/chill]  score 5.30
+       because: Energy 0.35 vs target 0.40 (+1.8) | Acoustic sound (+1.5) | Valence fit (+2.0)
+  5. Desert Wind                by Sunset Riders      [folk/melancholic]  score 5.30
+       because: Energy 0.55 vs target 0.40 (+1.4) | Acoustic sound (+1.5) | Valence fit (+2.4)
+
+SELF-CHECK (top result vs intent):
+  [PASS] genre: wanted acoustic, got acoustic
+  [PASS] mood: wanted sad, got sad
+  [PASS] energy: target 0.40, got 0.38 (gap 0.02)
+  [PASS] acoustic: likes_acoustic=True, acousticness=0.95
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+QUERY: "I want happy but very high energy sad music"
+STATUS: OK   CONFIDENCE: 0.78
+NOTE: Recommendations generated.
+
+WHY (retrieved evidence -> plan):
+  * Retrieved context 'workout' (score 5.0, matched: energy, high, high energy) from use_cases.md
+  * Explicit energy cue in query -> target energy 0.95
+  * Explicit mood word in query -> mood 'happy'
+  -> profile: {'genre': 'pop', 'mood': 'happy', 'energy': 0.95, 'likes_acoustic': False}
+
+GUARDRAIL WARNINGS:
+  ! Conflicting request: 'sad' vs 'energetic, happy'. These rarely coexist in one song; results will favor whichever signal the catalog can satisfy.
+
+TOP RECOMMENDATIONS:
+  1. Sunrise City               by Neon Echo          [pop/happy]  score 10.09
+       because: Genre match: pop (+3.0) | Mood match: happy (+2.0) | Energy 0.82 vs target 0.95 (+2.6) | Produced sound (+1.5) | High danceability (+1.0)
+  2. Gym Hero                   by Max Pulse          [pop/intense]  score 8.86
+       because: Genre match: pop (+3.0) | Energy 0.93 vs target 0.95 (+3.4) | Produced sound (+1.5) | High danceability (+1.0)
+  3. Electric Dreams            by Pulse Wave         [electronic/happy]  score 7.51
+       because: Mood match: happy (+2.0) | Energy 0.88 vs target 0.95 (+3.0) | Produced sound (+1.5) | High danceability (+1.0)
+  4. Rooftop Lights             by Indigo Parade      [indie pop/happy]  score 6.67
+       because: Mood match: happy (+2.0) | Energy 0.76 vs target 0.95 (+2.2) | Produced sound (+1.5) | High danceability (+1.0)
+  5. Urban Jungle               by Hip Hop Masters    [hip-hop/energetic]  score 5.44
+       because: Energy 0.87 vs target 0.95 (+2.9) | Produced sound (+1.5) | High danceability (+1.0)
+
+SELF-CHECK (top result vs intent):
+  [PASS] genre: wanted pop, got pop
+  [PASS] mood: wanted happy, got happy
+  [PASS] energy: target 0.95, got 0.82 (gap 0.13)
+  [PASS] acoustic: likes_acoustic=False, acousticness=0.18
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+QUERY: "polka music for yodeling championships"
+STATUS: LOW_CONFIDENCE   CONFIDENCE: 0.27
+NOTE: Low confidence: the catalog had no strong match for this request. Treat these as loose suggestions.
+
+GUARDRAIL WARNINGS:
+  ! No knowledge context matched this request. Falling back to neutral defaults; confidence will be low.
+
+TOP RECOMMENDATIONS:
+  1. Dark Forest                by Gothic Tales       [dark wave/melancholic]  score 2.78
+       because: Energy 0.68 vs target 0.50 (+1.3) | Produced sound (+1.5)
+  2. Night Drive Loop           by Neon Echo          [synthwave/moody]  score 2.50
+       because: Energy 0.75 vs target 0.50 (+1.0) | Produced sound (+1.5)
+  3. Rooftop Lights             by Indigo Parade      [indie pop/happy]  score 2.46
+       because: Energy 0.76 vs target 0.50 (+1.0) | Produced sound (+1.5)
+  4. Neon Nights                by Synthwave Kings    [synthwave/moody]  score 2.34
+       because: Energy 0.79 vs target 0.50 (+0.8) | Produced sound (+1.5)
+  5. Sunrise City               by Neon Echo          [pop/happy]  score 2.22
+       because: Energy 0.82 vs target 0.50 (+0.7) | Produced sound (+1.5)
+
+SELF-CHECK (top result vs intent):
+  [PASS] energy: target 0.50, got 0.68 (gap 0.18)
+  [PASS] acoustic: likes_acoustic=False, acousticness=0.25
+------------------------------------------------------------------------
+

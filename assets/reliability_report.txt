@@ -1,0 +1,18 @@
+Loaded 20 songs from data/songs.csv
+==============================================================================
+VibeFinder Agent - Reliability Test Harness
+==============================================================================
+CASE            CRITERIA                                      CONF  RESULT
+------------------------------------------------------------------------------
+focus_lofi      top pick is lofi and confidence >= 0.6        0.75  PASS
+gym_highenergy  top pick is pop and confidence >= 0.6         0.84  PASS
+sad_acoustic    top pick is acoustic mood=sad                 0.95  PASS
+sleep_ambient   top pick energy <= 0.35                       1.00  PASS
+genre_revise    agent revises because jazz cannot be honored  0.60  PASS
+contradiction   conflict warning is raised                    0.78  PASS
+unresolvable    low confidence + fallback warning             0.27  PASS
+empty_input     empty input is rejected, no crash             0.00  PASS
+garbage_input   meaningless input handled safely (rejected or low confidence)  0.27  PASS
+------------------------------------------------------------------------------
+SUMMARY: 9/9 cases passed  |  average confidence 0.61
+==============================================================================

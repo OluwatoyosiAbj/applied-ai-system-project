@@ -1,0 +1,46 @@
+Loaded 20 songs from data/songs.csv
+========================================================================
+VibeFinder Agent - natural-language music recommender (RAG + agentic loop)
+Catalog: 20 songs | Knowledge records: 21
+========================================================================
+
+------------------------------------------------------------------------
+QUERY: "jazz music for an intense workout"
+STATUS: REVISED   CONFIDENCE: 0.60
+NOTE: Initial plan was weak; returned a revised recommendation.
+
+WHY (retrieved evidence -> plan):
+  * Retrieved context 'workout' (score 8.0, matched: intense, workout) from use_cases.md
+  * Retrieved genre 'jazz' (score 4.0, matched: jazz)
+  * Explicit energy cue in query -> target energy 0.9
+  * Explicit mood word in query -> mood 'intense'
+  * Revised plan: could not honor 'jazz' as the top pick, so dropped the genre constraint and boosted energy/mood.
+  -> profile: {'genre': '', 'mood': 'intense', 'energy': 0.9, 'likes_acoustic': False}
+
+TOP RECOMMENDATIONS:
+  1. Gym Hero                   by Max Pulse          [pop/intense]  score 9.23
+       because: Mood match: intense (+2.5) | Energy 0.93 vs target 0.90 (+4.2) | Produced sound (+1.5) | High danceability (+1.0)
+  2. Storm Runner               by Voltline           [rock/intense]  score 8.41
+       because: Mood match: intense (+2.5) | Energy 0.91 vs target 0.90 (+4.4) | Produced sound (+1.5)
+  3. Thunderstorm               by Heavy Metal Inc    [metal/intense]  score 8.05
+       because: Mood match: intense (+2.5) | Energy 0.95 vs target 0.90 (+4.0) | Produced sound (+1.5)
+  4. Electric Dreams            by Pulse Wave         [electronic/happy]  score 6.82
+       because: Energy 0.88 vs target 0.90 (+4.3) | Produced sound (+1.5) | High danceability (+1.0)
+  5. Urban Jungle               by Hip Hop Masters    [hip-hop/energetic]  score 6.73
+       because: Energy 0.87 vs target 0.90 (+4.2) | Produced sound (+1.5) | High danceability (+1.0)
+
+SELF-CHECK (top result vs intent):
+  [PASS] mood: wanted intense, got intense
+  [PASS] energy: target 0.90, got 0.93 (gap 0.03)
+  [PASS] acoustic: likes_acoustic=False, acousticness=0.05
+
+AGENT TRACE:
+  [input] Received query: 'jazz music for an intense workout'
+  [plan] Built intent prefs={'genre': 'jazz', 'mood': 'intense', 'energy': 0.9, 'likes_acoustic': False} weights={'genre': 3.0, 'mood': 2.0, 'energy': 3.5, 'acoustic': 1.5, 'danceability': 1.0}
+  [act] Scored 20 songs; top=7.79 runner_up=6.93
+  [check] confidence=0.59 self_check_passed=True
+  [revise] Revising (could not honor requested genre 'jazz'); dropping genre constraint and retrying.
+  [revise] Retry confidence=0.6 self_check_passed=True
+  [output] status=revised confidence=0.6 returned=5 recommendations
+------------------------------------------------------------------------
+
